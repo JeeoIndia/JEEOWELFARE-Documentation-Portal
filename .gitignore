@@ -1,0 +1,6 @@
+private-files/
+*.p12
+*.pfx
+.env
+.DS_Store
+Thumbs.db
