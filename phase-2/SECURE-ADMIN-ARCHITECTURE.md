@@ -50,7 +50,7 @@ A public copy must be a separately reviewed and redacted file. Approval of a pub
 
 **Selected stack: Microsoft Azure + ASP.NET Core + SQL Server**
 
-- **Backend/API and admin web app:** ASP.NET Core on Azure App Service.
+- **Backend/API and admin web app:** ASP.NET Core on Azure App Service, targeting **.NET 10 LTS**.
 - **Relational database:** Azure SQL Database.
 - **Private document storage:** Azure Blob Storage in a private container; public blob access disabled.
 - **Secrets and encryption keys:** Azure Key Vault.
@@ -58,7 +58,7 @@ A public copy must be a separately reviewed and redacted file. Approval of a pub
 - **Authentication:** ASP.NET Core Identity with secure server-side sessions and role-based authorisation. Require MFA for privileged accounts where supported.
 - **Public portal:** Keep the current GitHub Pages site; it consumes only a deliberately limited public API or approved public file links.
 
-**Why this choice:** It matches the Foundation developer's existing ASP.NET Core, C# and SQL Server experience, supports server-side access controls, and keeps confidential storage outside the public GitHub repository.
+**Why this choice:** It matches the Foundation developer's existing ASP.NET Core, C# and SQL Server experience, supports server-side access controls, and keeps confidential storage outside the public GitHub repository. Use .NET 10 LTS rather than .NET 8: Microsoft lists .NET 8 support as ended on November 10, 2026, while .NET 10 LTS is supported through November 14, 2028. [Microsoft support policy](https://learn.microsoft.com/en-us/dotnet/articles/core/versions/lts-current).
 
 **Cost control:** Azure is managed and scalable, but it is not automatically free. Before provisioning production resources, estimate monthly App Service, SQL Database, storage, bandwidth, backup and Key Vault costs in the Azure Pricing Calculator. Start with a small non-production environment and do not upload real confidential records until security tests and access policies are verified.
 
