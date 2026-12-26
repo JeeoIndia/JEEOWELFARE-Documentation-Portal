@@ -46,9 +46,23 @@ A public copy must be a separately reviewed and redacted file. Approval of a pub
 - Version number
 
 ## Delivery stages
-### Phase 2A — Platform and backend selection
-Confirm the backend hosting environment, application framework, database, and private file-storage provider.
+### Phase 2A — Platform and backend selection (DECIDED)
 
+**Selected stack: Microsoft Azure + ASP.NET Core + SQL Server**
+
+- **Backend/API and admin web app:** ASP.NET Core on Azure App Service.
+- **Relational database:** Azure SQL Database.
+- **Private document storage:** Azure Blob Storage in a private container; public blob access disabled.
+- **Secrets and encryption keys:** Azure Key Vault.
+- **Service-to-service authentication:** Managed Identity wherever supported, avoiding credentials in source code.
+- **Authentication:** ASP.NET Core Identity with secure server-side sessions and role-based authorisation. Require MFA for privileged accounts where supported.
+- **Public portal:** Keep the current GitHub Pages site; it consumes only a deliberately limited public API or approved public file links.
+
+**Why this choice:** It matches the Foundation developer's existing ASP.NET Core, C# and SQL Server experience, supports server-side access controls, and keeps confidential storage outside the public GitHub repository.
+
+**Cost control:** Azure is managed and scalable, but it is not automatically free. Before provisioning production resources, estimate monthly App Service, SQL Database, storage, bandwidth, backup and Key Vault costs in the Azure Pricing Calculator. Start with a small non-production environment and do not upload real confidential records until security tests and access policies are verified.
+
+**Deployment boundary:** Do not deploy a real admin portal with placeholder credentials or sample secrets. Use separate development and production settings, HTTPS, restricted admin access, backups, monitoring and a documented recovery process.
 ### Phase 2B — Authentication and access control
 Implement secure sign-in, password hashing through a maintained identity framework, role-based access, session management, and account recovery.
 
@@ -62,4 +76,7 @@ Implement reviewer approval and publish only approved redacted copies to the pub
 Test access-control boundaries, upload restrictions, CSRF, session expiry, backup/restore, and audit logging.
 
 ## Current status
-Phase 2 has started with this architecture baseline. No admin login or private upload feature is deployed yet. Implementation must wait until the backend hosting and stack are confirmed.
+- Phase 2 architecture baseline committed.
+- Phase 2A technology decision completed: Azure + ASP.NET Core + Azure SQL + private Blob Storage + Key Vault.
+- No admin login, backend API, database, or private upload feature has been deployed yet.
+- Next: create the ASP.NET Core solution structure and threat-model the login/upload/publish flows. Provisioning Azure resources and enabling production access must be done only after cost review and secure configuration.
