@@ -1,0 +1,44 @@
+name: Portal quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "security/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate document portal JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: node --check assets/js/app.js
+
+      - name: Check catalogue safety invariants
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const source = fs.readFileSync('assets/js/app.js', 'utf8');
+          const ids = [...source.matchAll(/\{ id: "([^"]+)", title:/g)].map((match) => match[1]);
+          assert.equal(ids.length, 13, 'Expected 13 catalogue records');
+          assert.equal(new Set(ids).size, ids.length, 'Catalogue record IDs must be unique');
+          assert.ok(source.includes('grid.replaceChildren()'), 'Renderer must clear nodes safely');
+          assert.ok(source.includes('element.textContent = value'), 'Catalogue text must use textContent');
+          assert.ok(!source.includes('innerHTML'), 'Unsafe innerHTML rendering must not be reintroduced');
+          assert.ok(source.includes('event.key === "Enter" || event.key === " "'), 'Cards must support keyboard activation');
+          assert.ok(source.includes('event.key === "Escape"'), 'Dialog must support Escape to close');
+          console.log('Catalogue safety invariants passed.');
+          NODE
