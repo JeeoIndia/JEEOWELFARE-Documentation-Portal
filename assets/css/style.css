@@ -72,3 +72,20 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased}
  .footer-copy{margin-left:auto}
 }
 @media(min-width:651px) and (max-width:850px){.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Mobile document-library refinement */
+@media(max-width:650px){
+ .docs-section{padding-top:54px;padding-bottom:58px}
+ .docs-section .section-heading h2{font-size:31px;line-height:1.16;letter-spacing:-1.2px}
+ .docs-section .section-heading p{font-size:12px;line-height:1.75;max-width:34rem}
+ .doc-toolbar{margin-top:23px;margin-bottom:15px}
+ .doc-grid{gap:12px}
+ .doc{padding:18px 18px 17px;border-radius:12px;min-height:0}
+ .doc h3{font-size:14px;line-height:1.4;margin:13px 0 7px}
+ .doc p{font-size:11px;line-height:1.6;margin-bottom:10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ .doc small{display:block;font-size:9px;line-height:1.5;padding-top:9px;border-top:1px solid #f0f2ed}
+ .pill{font-size:8px;padding:6px 9px}
+ .programme-card{min-height:0}
+ .programmes-section{padding-bottom:58px}
+}
