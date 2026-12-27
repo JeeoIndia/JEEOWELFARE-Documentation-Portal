@@ -5,3 +5,5 @@
 .email-link{color:#fff;font-weight:700;text-decoration-color:#f0b35b;text-underline-offset:4px}.email-link:hover{color:#ffd18c}
 
 .pill.verified{background:#e8f5e9;color:#237443}
+
+.empty{grid-column:1/-1;padding:26px;border:1px dashed #cfd9d0;border-radius:8px;color:#68766f;text-align:center;font-size:13px}.pill.pending{background:#fff2dc;color:#916a2a}.pill.review{background:#eaf0f7;color:#486b91}.pill.verified{background:#e8f5e9;color:#237443}.pill.provisional{background:#fff0e5;color:#a45119}
