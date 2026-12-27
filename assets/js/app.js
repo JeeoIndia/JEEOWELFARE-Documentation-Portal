@@ -31,6 +31,11 @@ const searchInput = document.querySelector("#search");
 const categoryFilter = document.querySelector("#category");
 const statusFilter = document.querySelector("#status");
 let previouslyFocused = null;
+const pageRegions = [
+  window.document.querySelector(".site-header"),
+  window.document.querySelector("main"),
+  window.document.querySelector(".site-footer")
+].filter(Boolean);
 
 function textElement(tagName, className, value) {
   const element = document.createElement(tagName);
@@ -99,6 +104,8 @@ function showDocument(id) {
     link.removeAttribute("href");
   }
 
+  modal.setAttribute("aria-hidden", "false");
+  pageRegions.forEach((region) => { region.inert = true; });
   modal.hidden = false;
   closeButton.focus();
 }
@@ -106,6 +113,8 @@ function showDocument(id) {
 function closeModal() {
   if (modal.hidden) return;
   modal.hidden = true;
+  modal.setAttribute("aria-hidden", "true");
+  pageRegions.forEach((region) => { region.inert = false; });
   if (previouslyFocused && typeof previouslyFocused.focus === "function") {
     previouslyFocused.focus();
   }
@@ -120,7 +129,35 @@ modal.addEventListener("click", (event) => {
   if (event.target === modal) closeModal();
 });
 window.document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeModal();
+  if (modal.hidden) return;
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeModal();
+    return;
+  }
+
+  if (event.key !== "Tab") return;
+
+  const focusable = [...modal.querySelectorAll(
+    'a[href]:not([hidden]), button:not([disabled]):not([hidden]), [tabindex]:not([tabindex="-1"]):not([hidden])'
+  )].filter((element) => element.getClientRects().length > 0);
+
+  if (focusable.length === 0) {
+    event.preventDefault();
+    closeButton.focus();
+    return;
+  }
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && window.document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && window.document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 });
 
 window.document.querySelector("#year").textContent = String(new Date().getFullYear());
