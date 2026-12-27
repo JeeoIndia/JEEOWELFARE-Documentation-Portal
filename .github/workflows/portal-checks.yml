@@ -40,5 +40,10 @@ jobs:
           assert.ok(!source.includes('innerHTML'), 'Unsafe innerHTML rendering must not be reintroduced');
           assert.ok(source.includes('event.key === "Enter" || event.key === " "'), 'Cards must support keyboard activation');
           assert.ok(source.includes('event.key === "Escape"'), 'Dialog must support Escape to close');
+          assert.ok(source.includes('region.inert = true'), 'Background page regions must be inert while the dialog is open');
+          assert.ok(source.includes('modal.setAttribute("aria-hidden", "true")'), 'Closed dialog must be hidden from assistive technology');
+          assert.ok(source.includes('event.key !== "Tab"'), 'Dialog must handle Tab navigation');
+          assert.ok(source.includes('event.shiftKey && window.document.activeElement === first'), 'Dialog must wrap reverse keyboard focus');
+          assert.ok(source.includes('!event.shiftKey && window.document.activeElement === last'), 'Dialog must wrap forward keyboard focus');
           console.log('Catalogue safety invariants passed.');
           NODE
