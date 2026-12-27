@@ -1,6 +1,20 @@
+# Local/private files — never commit confidential records
 private-files/
+private/*
+!private/README.md
+
+# Secrets and certificates
+.env
+.env.*
+!.env.example
 *.p12
 *.pfx
-.env
+*.pem
+*.key
+*.keystore
+
+# Operating system / editor files
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
