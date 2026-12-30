@@ -89,3 +89,13 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased}
  .programme-card{min-height:0}
  .programmes-section{padding-bottom:58px}
 }
+
+
+/* Separate verification and publication states in the document catalogue */
+.status-pair{display:flex;flex-wrap:wrap;gap:7px}
+.pill.verified{background:#e7f3e8;color:#28713e}
+.pill.provisional{background:#fff0e5;color:#a45119}
+.pill.review{background:#eaf0f7;color:#486b91}
+.pill.publication-pending{background:#fff2dc;color:#916a2a}
+.pill.publication-private{background:#f0edf5;color:#66527d}
+.pill.publication-not-ready{background:#edf0f2;color:#596773}
