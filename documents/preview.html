@@ -14,7 +14,7 @@
 .preview-card p{font-size:14px;line-height:1.8;color:#68776e}
 .preview-note{margin:24px 0;padding:16px 18px;background:#f7f9f5;border-left:3px solid #f58212;border-radius:6px;font-size:12px;line-height:1.7;color:#53645a}
 .preview-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-</style></head>
+</style><link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="JEEO WELFARE"></head>
 <body>
 <header class="site-header"><a class="brand" href="../index.html"><img src="../assets/images/jeeo-logo.svg" alt="JEEO WELFARE logo"><span>JEEO WELFARE<small>FOUNDATION · DOCUMENTATION PORTAL</small></span></a><a class="header-cta" href="../index.html#documents">Back to documents ↗</a></header>
 <main class="preview-wrap"><section class="preview-card">
@@ -29,4 +29,4 @@
 const docs={
 inc:["Certificate of Incorporation","Legal"],lic:["Section 8 Licence","Legal"],moa:["Memorandum of Association","Legal"],aoa:["Articles of Association","Legal"],pan:["Company PAN (e-PAN)","Tax"],"12ab":["12AB Provisional Registration Order (Form 10AC)","Tax"],"80g":["80G Provisional Approval Order (Form 10AC)","Tax"],darpan:["NGO Darpan Registration","Governance"],tan:["TAN Allotment Letter","Tax"],itr2425:["ITR-7 Acknowledgement (AY 2024-25)","Financial"],itrv:["ITR-V Verification Form (AY 2026-27)","Financial"],csr1:["CSR-1 Registration","CSR"],audit:["Audited Financial Statements","Financial"],activity:["Project & Activity Reports","Projects"]};
 const id=new URLSearchParams(location.search).get("id");const item=docs[id];document.querySelector("#doc-title").textContent=item?item[0]:"Document preview";document.querySelector("#doc-category").textContent=item?"Category: "+item[1]:"This document reference could not be identified.";document.querySelector("#year").textContent=new Date().getFullYear();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(error=>console.warn("Service worker registration failed",error)));}</script></body></html>
