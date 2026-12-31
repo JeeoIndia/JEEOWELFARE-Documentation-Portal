@@ -1,4 +1,4 @@
-const CACHE_NAME="jeeo-welfare-pwa-v3";
+const CACHE_NAME="jeeo-welfare-pwa-v4";
 const BASE="/JEEOWELFARE-Documentation-Portal/";
 const CORE=[BASE,BASE+"index.html",BASE+"offline.html",BASE+"assets/css/style.css",BASE+"assets/js/app.js",BASE+"assets/images/jeeo-logo.svg",BASE+"assets/icons/icon-192.svg",BASE+"assets/icons/icon-512.svg",BASE+"manifest.webmanifest"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
