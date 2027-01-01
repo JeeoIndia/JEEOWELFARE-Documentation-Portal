@@ -113,3 +113,28 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased}
 }
 
 #mlink[hidden],#mlink[aria-hidden="true"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+
+/* Donation section */
+.donate-section{padding:88px 7%;background:linear-gradient(135deg,#fff8ed 0%,#f4f8f0 100%)}
+.donate-wrap{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:center}
+.donate-copy h2{font:800 clamp(32px,4vw,46px)/1.16 Manrope,sans-serif;letter-spacing:-1.8px;margin:16px 0;color:var(--ink)}
+.donate-copy h2 em{font-style:normal;color:var(--orange-deep)}
+.donate-copy>p{font-size:13px;line-height:1.85;color:var(--muted);max-width:530px}
+.donate-points{display:grid;gap:12px;margin:26px 0;color:var(--green-dark);font-size:12px;font-weight:700}
+.donate-points span:first-letter{color:var(--green)}
+.donate-note{font-size:10px!important;color:#7e897f!important;border-left:3px solid var(--orange);padding-left:12px}
+.donate-card{background:#fff;border:1px solid #e7ece4;border-radius:16px;padding:24px;box-shadow:0 20px 55px rgba(25,75,45,.09)}
+.donate-card-head{display:flex;justify-content:space-between;gap:10px;font-size:9px;font-weight:800;letter-spacing:1px;color:var(--green-dark)}
+.donate-secure{color:#47834d;letter-spacing:0}
+.donate-qr-placeholder{margin:22px auto 18px;min-height:160px;border:1px dashed #cbd9c8;border-radius:12px;background:#fbfcf9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--green-dark)}
+.qr-mark{font-size:48px;line-height:1;color:var(--orange)}
+.donate-qr-placeholder strong{font:800 15px Manrope}.donate-qr-placeholder small{font-size:10px;color:var(--muted)}
+.upi-label{font-size:9px;letter-spacing:1px;font-weight:800;color:#839087;margin-bottom:7px}
+.upi-row{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #e4ebe1;border-radius:8px;background:#fff}
+.upi-row code{font-size:11px;overflow-wrap:anywhere;flex:1;color:var(--ink)}
+.copy-upi{border:0;border-radius:6px;padding:9px 11px;background:#eaf3e8;color:var(--green-dark);font-weight:800;font-size:10px;cursor:pointer}
+.donate-pay{width:100%;margin-top:14px}
+.donate-help{font-size:10px;line-height:1.7;color:var(--muted);margin:13px 0 0}
+.donate-help a{color:var(--green);font-weight:700}
+@media(max-width:650px){.donate-section{padding:60px 7%}.donate-wrap{grid-template-columns:1fr;gap:28px}.donate-card{padding:19px}.upi-row code{font-size:10px}}
