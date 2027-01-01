@@ -138,3 +138,5 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased}
 .donate-help{font-size:10px;line-height:1.7;color:var(--muted);margin:13px 0 0}
 .donate-help a{color:var(--green);font-weight:700}
 @media(max-width:650px){.donate-section{padding:60px 7%}.donate-wrap{grid-template-columns:1fr;gap:28px}.donate-card{padding:19px}.upi-row code{font-size:10px}}
+
+.donate-qr-wrap{margin:22px auto 18px;min-height:160px;border:1px solid #e5ebe4;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px}.donate-qr{display:block;width:min(100%,260px);height:auto;image-rendering:pixelated}.donate-qr-wrap strong{font:800 15px Manrope;color:var(--green-dark)}.donate-qr-wrap small{font-size:10px;color:var(--muted);text-align:center}
